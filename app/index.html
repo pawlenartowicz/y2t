@@ -13,6 +13,14 @@
 <body>
   <header>
     <h1>y2t</h1>
+    <label><span data-t>Cores</span>
+      <select id="cores">
+        <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+        <option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option>
+        <option value="" selected data-t>All</option>
+      </select>
+    </label>
+    <button id="forget" type="button" data-t>Clear cache</button>
     <select id="site-language" aria-label="Site language" data-t-label="Site language">
       <option value="en" lang="en">English</option>
       <option value="pl" lang="pl">Polski</option>
@@ -43,14 +51,6 @@
       <p data-t>y2t is free to use. I host this page myself with no ads and earn no money from it, but I appreciate your support. My cat below.</p>
       <p><a href="https://pawlenartowicz.pl/support_me/" target="_blank" rel="noopener" data-t>Support me</a></p>
       <img src="cat.jpg" width="680" height="678" alt="My cat, black with white paws, lying on a patterned red blanket and looking straight at you with wide, dark eyes.">
-      <h2 class="title" data-t>Models and code</h2>
-      <ul>
-        <li><a href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0" target="_blank" rel="noopener">Cohere Transcribe 2</a>, Cohere Labs, <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache-2.0</a></li>
-        <li><a href="https://huggingface.co/pyannote/segmentation-3.0" target="_blank" rel="noopener">segmentation-3.0</a>, pyannote, <a href="https://huggingface.co/pyannote/segmentation-3.0/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a></li>
-        <li><a href="https://huggingface.co/pyannote/wespeaker-voxceleb-resnet34-LM" target="_blank" rel="noopener">wespeaker-voxceleb-resnet34-LM</a>, WeSpeaker, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY-4.0</a></li>
-        <li><a href="https://github.com/pawlenartowicz/y2t" target="_blank" rel="noopener">y2t</a>, Paweł Lenartowicz, <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">GPL-3.0</a></li>
-      </ul>
-      <p class="hint" data-t>The models are changed: their numbers are rounded to 8 bits.</p>
       <p id="machine-translated" class="hint" data-t hidden>This page was translated by a machine.</p>
     </aside>
 
@@ -152,5 +152,13 @@
       </ol>
     </main>
   </div>
+
+  <footer lang="en">
+    int8 versions of
+    <a href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0" target="_blank" rel="noopener">Cohere Transcribe 2</a> (<a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache-2.0</a>),
+    <a href="https://huggingface.co/pyannote/segmentation-3.0" target="_blank" rel="noopener">pyannote segmentation-3.0</a> (<a href="https://huggingface.co/pyannote/segmentation-3.0/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>),
+    <a href="https://huggingface.co/pyannote/wespeaker-voxceleb-resnet34-LM" target="_blank" rel="noopener">WeSpeaker ResNet34-LM</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY-4.0</a>)
+    · <a href="https://github.com/pawlenartowicz/y2t" target="_blank" rel="noopener">y2t on GitHub</a> (<a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">GPL-3.0</a>)
+  </footer>
 </body>
 </html>

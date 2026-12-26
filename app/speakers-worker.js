@@ -27,10 +27,9 @@ function cleanAudio(audio, turn) {
   return joined.length ? joined : null;
 }
 
-async function run({ audio, count }) {
+async function run({ audio, count, threads }) {
   env.fetch = (url, options) => fetchWithBackup(url, options);
-  // The same rule as in app.js.
-  env.backends.onnx.wasm.numThreads = Math.max(1, navigator.hardwareConcurrency - 1);
+  env.backends.onnx.wasm.numThreads = threads;
 
   const segmentation = { revision: SEGMENTATION_REVISION, dtype: 'uint8', device: 'wasm' };
   const fingerprint = { revision: FINGERPRINT_REVISION, dtype: 'uint8', device: 'wasm' };

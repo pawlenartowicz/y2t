@@ -59,14 +59,17 @@ svg {
 
 header, .columns { width: calc(100% - 48px); max-width: 1280px; margin: 0 auto; }
 header {
-  display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 24px;
+  display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 12px; min-height: 56px; padding: 6px 24px;
   border-radius: 0 0 8px 8px; background: var(--header); color: #fff;
 }
 h1 { margin: 0 auto 0 0; font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
 header :focus-visible { outline-color: #fff; }
-#site-language { height: 38px; padding: 0 8px; border: 1px solid #ffffff40; border-radius: 14px; background: none; color: #c3d0dd; font-size: 14px; cursor: pointer; }
-#site-language:hover { color: #fff; }
-#site-language option { background: var(--paper); color: var(--ink); }
+header label { display: flex; align-items: center; gap: 8px; color: #c3d0dd; font-size: 14px; }
+#site-language, #forget, #cores { height: 38px; padding: 0 8px; border: 1px solid #ffffff40; border-radius: 14px; background: none; color: #c3d0dd; font-size: 14px; cursor: pointer; }
+#site-language:hover, #forget:hover, #cores:hover:enabled { color: #fff; }
+#forget { padding: 0 12px; white-space: nowrap; }
+#cores:disabled { opacity: .5; cursor: default; }
+#site-language option, #cores option { background: var(--paper); color: var(--ink); }
 .switch { display: flex; border: 1px solid #ffffff40; border-radius: 14px; overflow: hidden; }
 .switch button { display: grid; place-items: center; width: 44px; height: 36px; color: #c3d0dd; }
 .switch button + button { border-left: 1px solid #ffffff40; }
@@ -75,17 +78,20 @@ header :focus-visible { outline-color: #fff; }
 .switch [aria-pressed='true'] { background: #2a557f; color: #fff; }
 .switch svg { width: 18px; height: 18px; stroke-width: 2; }
 
-.columns { display: grid; grid-template-columns: 340px minmax(0, 1fr); align-items: start; gap: 24px; padding: 24px 0 32px; }
+.columns { display: grid; grid-template-columns: 340px minmax(0, 1fr); align-items: start; gap: 24px; padding: 24px 0 16px; }
 main, aside { border: 1px solid var(--edge-soft); border-radius: 8px; background: var(--panel); }
 main { padding: 24px; }
 aside { padding: 24px; color: var(--ink-2); font-size: 17px; }
 aside .title { font-size: 20px; }
-aside :is(p, img) + .title { margin-top: 28px; }
+aside p + .title { margin-top: 28px; }
 aside p { margin: 10px 0 0; text-align: justify; }
-aside ul { margin: 10px 0 0; padding: 0; list-style: none; font-size: 15px; overflow-wrap: anywhere; }
-aside li + li { margin-top: 6px; }
 aside a { color: var(--navy); font-weight: 600; }
 aside img { display: block; width: 100%; max-width: 340px; height: auto; margin-top: 20px; border-radius: 6px; }
+footer {
+  width: calc(100% - 48px); max-width: 1280px; margin: 0 auto; padding-bottom: 16px;
+  color: var(--soft); font: 12px/1.5 Manrope, system-ui, sans-serif; text-align: center;
+}
+footer a { color: inherit; }
 
 /* Steps */
 ol { margin: 0; padding: 0; list-style: none; counter-reset: step; }
@@ -171,6 +177,9 @@ fieldset:disabled .track::before { background: none; }
 #start-handle { --drawn: linear-gradient(var(--navy) 0 0) right / 3px 100% no-repeat, linear-gradient(var(--navy) 0 0) right bottom / 12px 14px no-repeat; }
 #stop-handle { --drawn: linear-gradient(var(--navy) 0 0) left / 3px 100% no-repeat, linear-gradient(var(--navy) 0 0) left bottom / 12px 14px no-repeat; }
 fieldset:disabled #timeline input { visibility: hidden; }
+/* A locked handle would still take the clicks meant for the position under it. */
+#timeline input:disabled::-webkit-slider-thumb { pointer-events: none; }
+#timeline input:disabled::-moz-range-thumb { pointer-events: none; }
 
 /* Transcribe */
 #command { display: flex; min-height: 72px; padding: 0; overflow: hidden; }
@@ -208,7 +217,7 @@ fieldset:disabled #timeline input { visibility: hidden; }
 }
 @media (max-width: 560px) {
   header, .columns { width: calc(100% - 16px); }
-  header { padding: 0 12px; }
+  header { padding: 6px 12px; }
   .columns { gap: 8px; padding: 8px 0; }
   main { padding: 12px; }
   aside { padding: 12px; }
@@ -229,6 +238,6 @@ fieldset:disabled #timeline input { visibility: hidden; }
 }
 @media (pointer: coarse) {
   #timeline { --thumb: 44px; }
-  .button, .fields .check, .fields input:not([type='checkbox'], [type='radio']), .fields select, .switch button, #site-language { min-height: 44px; }
+  .button, .fields .check, .fields input:not([type='checkbox'], [type='radio']), .fields select, .switch button, #site-language, #forget, #cores { min-height: 44px; }
   .button.icon { width: 44px; }
 }

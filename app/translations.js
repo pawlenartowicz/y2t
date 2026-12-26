@@ -21,9 +21,6 @@ export default {
     'y2t is free to use. I host this page myself with no ads and earn no money from it, but I appreciate your support. My cat below.':
       'Korzystanie z y2t jest bezpłatne. Utrzymuję tę stronę na własny koszt, bez reklam, i na niej nie zarabiam, ale doceniam każde wsparcie. Poniżej mój kot.',
     'Support me': 'Wesprzyj mnie',
-    'Models and code': 'Modele i kod',
-    'The models are changed: their numbers are rounded to 8 bits.':
-      'Modele są zmienione: ich liczby zaokrąglono do 8 bitów.',
     'This page was translated by a machine.': 'Ta strona została przetłumaczona maszynowo.',
     Recording: 'Nagranie',
     'An audio or video file': 'Plik audio lub wideo',
@@ -48,6 +45,9 @@ export default {
       'Pierwsze uruchomienie pobiera model, 2,2 GB. Przeglądarka zachowuje go na kolejne uruchomienia.',
     'Each run downloads the model, 2.2 GB, because the browser has no space to keep it.':
       'Każde uruchomienie pobiera model, 2,2 GB, bo przeglądarka nie ma miejsca, żeby go zachować.',
+    Cores: 'Rdzenie',
+    All: 'Wszystkie',
+    'Clear cache': 'Wyczyść pamięć podręczną',
     Run: 'Uruchom',
     'Stop the run': 'Zatrzymaj',
     Done: 'Gotowe',
@@ -103,9 +103,6 @@ export default {
     'y2t is free to use. I host this page myself with no ads and earn no money from it, but I appreciate your support. My cat below.':
       'Die Nutzung von y2t ist kostenlos. Ich betreibe diese Seite selbst, ohne Werbung, und verdiene kein Geld damit, freue mich aber über Ihre Unterstützung. Unten meine Katze.',
     'Support me': 'Unterstützen Sie mich',
-    'Models and code': 'Modelle und Code',
-    'The models are changed: their numbers are rounded to 8 bits.':
-      'Die Modelle sind verändert: Ihre Zahlen sind auf 8 Bit gerundet.',
     'This page was translated by a machine.': 'Diese Seite wurde maschinell übersetzt.',
     Recording: 'Aufnahme',
     'An audio or video file': 'Eine Audio- oder Videodatei',
@@ -130,6 +127,9 @@ export default {
       'Der erste Start lädt das Modell herunter, 2,2 GB. Der Browser behält es für die nächsten Starts.',
     'Each run downloads the model, 2.2 GB, because the browser has no space to keep it.':
       'Jeder Start lädt das Modell herunter, 2,2 GB, weil der Browser keinen Platz hat, es zu behalten.',
+    Cores: 'Kerne',
+    All: 'Alle',
+    'Clear cache': 'Cache leeren',
     Run: 'Starten',
     'Stop the run': 'Stoppen',
     Done: 'Fertig',
@@ -185,9 +185,6 @@ export default {
     'y2t is free to use. I host this page myself with no ads and earn no money from it, but I appreciate your support. My cat below.':
       'L’utilisation de y2t est gratuite. J’héberge cette page à mes frais, sans publicité, et elle ne me rapporte rien, mais votre soutien est apprécié. Mon chat ci-dessous.',
     'Support me': 'Me soutenir',
-    'Models and code': 'Modèles et code',
-    'The models are changed: their numbers are rounded to 8 bits.':
-      'Les modèles sont modifiés : leurs nombres sont arrondis à 8 bits.',
     'This page was translated by a machine.': 'Cette page a été traduite automatiquement.',
     Recording: 'Enregistrement',
     'An audio or video file': 'Un fichier audio ou vidéo',
@@ -212,6 +209,9 @@ export default {
       'Le premier lancement télécharge le modèle, 2,2 Go. Le navigateur le garde pour les lancements suivants.',
     'Each run downloads the model, 2.2 GB, because the browser has no space to keep it.':
       'Chaque lancement télécharge le modèle, 2,2 Go, car le navigateur n’a pas la place de le garder.',
+    Cores: 'Cœurs',
+    All: 'Tous',
+    'Clear cache': 'Vider le cache',
     Run: 'Lancer',
     'Stop the run': 'Arrêter',
     Done: 'Terminé',
@@ -267,9 +267,6 @@ export default {
     'y2t is free to use. I host this page myself with no ads and earn no money from it, but I appreciate your support. My cat below.':
       'El uso de y2t es gratuito. Mantengo esta página por mi cuenta, sin anuncios, y no gano dinero con ella, pero agradezco tu apoyo. Abajo, mi gato.',
     'Support me': 'Apóyame',
-    'Models and code': 'Modelos y código',
-    'The models are changed: their numbers are rounded to 8 bits.':
-      'Los modelos están modificados: sus números se han redondeado a 8 bits.',
     'This page was translated by a machine.': 'Esta página se ha traducido automáticamente.',
     Recording: 'Grabación',
     'An audio or video file': 'Un archivo de audio o vídeo',
@@ -294,6 +291,9 @@ export default {
       'La primera ejecución descarga el modelo, 2,2 GB. El navegador lo guarda para las siguientes.',
     'Each run downloads the model, 2.2 GB, because the browser has no space to keep it.':
       'Cada ejecución descarga el modelo, 2,2 GB, porque el navegador no tiene espacio para guardarlo.',
+    Cores: 'Núcleos',
+    All: 'Todos',
+    'Clear cache': 'Borrar la caché',
     Run: 'Iniciar',
     'Stop the run': 'Detener',
     Done: 'Listo',
@@ -349,9 +349,6 @@ export default {
     'y2t is free to use. I host this page myself with no ads and earn no money from it, but I appreciate your support. My cat below.':
       'L’uso di y2t è gratuito. Gestisco questa pagina a mie spese, senza pubblicità, e non ci guadagno nulla, ma apprezzo il tuo sostegno. Qui sotto il mio gatto.',
     'Support me': 'Sostienimi',
-    'Models and code': 'Modelli e codice',
-    'The models are changed: their numbers are rounded to 8 bits.':
-      'I modelli sono modificati: i loro numeri sono arrotondati a 8 bit.',
     'This page was translated by a machine.': 'Questa pagina è stata tradotta automaticamente.',
     Recording: 'Registrazione',
     'An audio or video file': 'Un file audio o video',
@@ -376,6 +373,9 @@ export default {
       'Il primo avvio scarica il modello, 2,2 GB. Il browser lo conserva per gli avvii successivi.',
     'Each run downloads the model, 2.2 GB, because the browser has no space to keep it.':
       'Ogni avvio scarica il modello, 2,2 GB, perché il browser non ha spazio per conservarlo.',
+    Cores: 'Core',
+    All: 'Tutti',
+    'Clear cache': 'Svuota la cache',
     Run: 'Avvia',
     'Stop the run': 'Interrompi',
     Done: 'Fatto',
@@ -431,9 +431,6 @@ export default {
     'y2t is free to use. I host this page myself with no ads and earn no money from it, but I appreciate your support. My cat below.':
       'O uso do y2t é gratuito. Mantenho esta página por conta própria, sem anúncios, e não ganho dinheiro com ela, mas agradeço seu apoio. Abaixo, meu gato.',
     'Support me': 'Apoie-me',
-    'Models and code': 'Modelos e código',
-    'The models are changed: their numbers are rounded to 8 bits.':
-      'Os modelos foram modificados: os seus números estão arredondados para 8 bits.',
     'This page was translated by a machine.': 'Esta página foi traduzida automaticamente.',
     Recording: 'Gravação',
     'An audio or video file': 'Um arquivo de áudio ou vídeo',
@@ -458,6 +455,9 @@ export default {
       'A primeira execução transfere o modelo, 2,2 GB. O navegador guarda-o para as execuções seguintes.',
     'Each run downloads the model, 2.2 GB, because the browser has no space to keep it.':
       'Cada execução transfere o modelo, 2,2 GB, porque o navegador não tem espaço para o guardar.',
+    Cores: 'Núcleos',
+    All: 'Todos',
+    'Clear cache': 'Limpar cache',
     Run: 'Iniciar',
     'Stop the run': 'Parar',
     Done: 'Concluído',
@@ -513,9 +513,6 @@ export default {
     'y2t is free to use. I host this page myself with no ads and earn no money from it, but I appreciate your support. My cat below.':
       'Het gebruik van y2t is gratis. Ik beheer deze pagina zelf, zonder advertenties, en verdien er niets aan, maar ik waardeer je steun. Hieronder mijn kat.',
     'Support me': 'Steun mij',
-    'Models and code': 'Modellen en code',
-    'The models are changed: their numbers are rounded to 8 bits.':
-      'De modellen zijn aangepast: hun getallen zijn afgerond op 8 bits.',
     'This page was translated by a machine.': 'Deze pagina is automatisch vertaald.',
     Recording: 'Opname',
     'An audio or video file': 'Een audio- of videobestand',
@@ -540,6 +537,9 @@ export default {
       'De eerste keer wordt het model gedownload, 2,2 GB. De browser bewaart het voor de volgende keren.',
     'Each run downloads the model, 2.2 GB, because the browser has no space to keep it.':
       'Het model, 2,2 GB, wordt elke keer gedownload, omdat de browser geen ruimte heeft om het te bewaren.',
+    Cores: 'Kernen',
+    All: 'Alle',
+    'Clear cache': 'Cache wissen',
     Run: 'Starten',
     'Stop the run': 'Stoppen',
     Done: 'Klaar',
@@ -594,9 +594,6 @@ export default {
     'y2t is free to use. I host this page myself with no ads and earn no money from it, but I appreciate your support. My cat below.':
       'Η χρήση του y2t είναι δωρεάν. Συντηρώ αυτή τη σελίδα με δικά μου έξοδα, χωρίς διαφημίσεις, και δεν κερδίζω χρήματα από αυτήν, αλλά εκτιμώ την υποστήριξή σας. Παρακάτω η γάτα μου.',
     'Support me': 'Υποστηρίξτε με',
-    'Models and code': 'Μοντέλα και κώδικας',
-    'The models are changed: their numbers are rounded to 8 bits.':
-      'Τα μοντέλα είναι τροποποιημένα: οι αριθμοί τους έχουν στρογγυλοποιηθεί στα 8 bit.',
     'This page was translated by a machine.': 'Αυτή η σελίδα μεταφράστηκε αυτόματα.',
     Recording: 'Ηχογράφηση',
     'An audio or video file': 'Ένα αρχείο ήχου ή βίντεο',
@@ -621,6 +618,9 @@ export default {
       'Η πρώτη εκτέλεση κατεβάζει το μοντέλο, 2,2 GB. Το πρόγραμμα περιήγησης το κρατά για τις επόμενες.',
     'Each run downloads the model, 2.2 GB, because the browser has no space to keep it.':
       'Κάθε εκτέλεση κατεβάζει το μοντέλο, 2,2 GB, επειδή το πρόγραμμα περιήγησης δεν έχει χώρο για να το κρατήσει.',
+    Cores: 'Πυρήνες',
+    All: 'Όλοι',
+    'Clear cache': 'Εκκαθάριση κρυφής μνήμης',
     Run: 'Έναρξη',
     'Stop the run': 'Διακοπή',
     Done: 'Έτοιμο',
@@ -677,8 +677,6 @@ export default {
     'y2t is free to use. I host this page myself with no ads and earn no money from it, but I appreciate your support. My cat below.':
       'y2t는 무료로 사용할 수 있습니다. 이 페이지는 광고 없이 제가 직접 운영하며 수익은 없지만, 후원해 주시면 감사하겠습니다. 아래는 제 고양이입니다.',
     'Support me': '후원하기',
-    'Models and code': '모델과 코드',
-    'The models are changed: their numbers are rounded to 8 bits.': '모델은 수정되었습니다. 숫자를 8비트로 반올림했습니다.',
     'This page was translated by a machine.': '이 페이지는 기계 번역되었습니다.',
     Recording: '녹음',
     'An audio or video file': '오디오 또는 비디오 파일',
@@ -703,6 +701,9 @@ export default {
       '처음 실행할 때 2.2GB 모델을 다운로드합니다. 브라우저가 다음 실행을 위해 모델을 보관합니다.',
     'Each run downloads the model, 2.2 GB, because the browser has no space to keep it.':
       '브라우저에 모델을 보관할 공간이 없어 실행할 때마다 2.2GB 모델을 다운로드합니다.',
+    Cores: '코어',
+    All: '전체',
+    'Clear cache': '캐시 지우기',
     Run: '실행',
     'Stop the run': '중지',
     Done: '완료',
@@ -757,9 +758,6 @@ export default {
     'y2t is free to use. I host this page myself with no ads and earn no money from it, but I appreciate your support. My cat below.':
       'y2t được dùng miễn phí. Tôi tự duy trì trang này, không có quảng cáo và không kiếm tiền từ nó, nhưng tôi rất trân trọng sự ủng hộ của bạn. Bên dưới là con mèo của tôi.',
     'Support me': 'Ủng hộ tôi',
-    'Models and code': 'Mô hình và mã nguồn',
-    'The models are changed: their numbers are rounded to 8 bits.':
-      'Các mô hình đã được thay đổi: các số của chúng được làm tròn về 8 bit.',
     'This page was translated by a machine.': 'Trang này được dịch bằng máy.',
     Recording: 'Bản ghi âm',
     'An audio or video file': 'Một tệp âm thanh hoặc video',
@@ -784,6 +782,9 @@ export default {
       'Lần chạy đầu tiên tải mô hình xuống, 2,2 GB. Trình duyệt giữ lại mô hình cho các lần chạy sau.',
     'Each run downloads the model, 2.2 GB, because the browser has no space to keep it.':
       'Mỗi lần chạy đều tải mô hình xuống, 2,2 GB, vì trình duyệt không có chỗ để giữ lại.',
+    Cores: 'Lõi',
+    All: 'Tất cả',
+    'Clear cache': 'Xóa bộ nhớ đệm',
     Run: 'Chạy',
     'Stop the run': 'Dừng',
     Done: 'Xong',
@@ -838,8 +839,6 @@ export default {
     'y2t is free to use. I host this page myself with no ads and earn no money from it, but I appreciate your support. My cat below.':
       'استخدام y2t مجاني. أدير هذه الصفحة بنفسي، دون إعلانات، ولا أكسب منها مالًا، لكنني أقدّر دعمك. قطتي في الأسفل.',
     'Support me': 'ادعمني',
-    'Models and code': 'النماذج والشيفرة',
-    'The models are changed: their numbers are rounded to 8 bits.': 'النماذج معدّلة: قُرّبت أعدادها إلى 8 بت.',
     'This page was translated by a machine.': 'تُرجمت هذه الصفحة آليًا.',
     Recording: 'التسجيل',
     'An audio or video file': 'ملف صوت أو فيديو',
@@ -864,6 +863,9 @@ export default {
       'ينزّل التشغيل الأول النموذج، 2.2 غيغابايت. ويحتفظ به المتصفح لمرات التشغيل التالية.',
     'Each run downloads the model, 2.2 GB, because the browser has no space to keep it.':
       'ينزّل كل تشغيل النموذج، 2.2 غيغابايت، لأن المتصفح ليس لديه مساحة للاحتفاظ به.',
+    Cores: 'الأنوية',
+    All: 'الكل',
+    'Clear cache': 'مسح ذاكرة التخزين المؤقت',
     Run: 'ابدأ',
     'Stop the run': 'إيقاف',
     Done: 'تم',

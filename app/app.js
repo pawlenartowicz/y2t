@@ -265,7 +265,11 @@ function describe(state) {
 function render() {
   const state = findState();
   const missing = findMissing();
-  $('preview').disabled = $('settings').disabled = duration === null;
+  $('preview').disabled = duration === null;
+  $('settings').disabled = running || duration === null;
+  $('cores').disabled = running;
+  // Listening stays possible during a run, so of the preview only Start and Stop are locked.
+  for (const id of ['start', 'stop', 'start-handle', 'stop-handle', 'start-here', 'stop-here']) $(id).disabled = running;
   $('command').className = `step ${state}`;
   $('go').innerHTML = COMMANDS[state]();
   // Green has nothing left to run: the same choices would give the same text.
@@ -325,28 +329,54 @@ async function runWorker(current, path, message, onMessage) {
 async function showDownload() {
   const kept = await caches.match(MODEL).catch(() => null); // refused in some private windows
   const { quota, usage } = await navigator.storage.estimate();
+  // Set each time, because clearing the cache can make room.
+  setText($('download-note'), 'The first run downloads the model, 2.2 GB. The browser keeps it for the next runs.');
   if (!kept && quota - usage < MODEL_SIZE) {
     setText($('download-note'), 'Each run downloads the model, 2.2 GB, because the browser has no space to keep it.');
   }
   $('download-note').hidden = Boolean(kept);
 }
 
-async function transcribeSpeech(current, audio) {
+// Every cache of the site, so that the speaker models that Transformers.js keeps go too.
+// A run goes on: a deleted cache still works for the code that has it open, but what the run stores there is lost.
+$('forget').onclick = async () => {
+  for (const name of await caches.keys()) await caches.delete(name);
+  showDownload().catch(console.warn);
+};
+
+// One core stays free for the page.
+const mostThreads = Math.max(1, navigator.hardwareConcurrency - 1);
+// "All" gives the largest number, so the list keeps only the smaller ones.
+for (const option of [...$('cores').options]) if (option.value >= mostThreads) option.remove();
+const threads = () => Number($('cores').value) || mostThreads;
+
+/** Loads the models. `showLoad` takes what `showProgress` takes. */
+async function loadEngine(current, showLoad) {
   const { signal } = current.stop;
   const megabytes = (bytes) => (bytes / 1e6).toFixed(0);
+  // Without audio the worker only loads its models, so a failed download ends the run here and not after the long part.
+  if (current.speakers > 1) {
+    const empty = { audio: new Float32Array(), count: current.speakers, threads: threads() };
+    await runWorker(current, './speakers-worker.js', empty, () => {});
+  }
+  signal.throwIfAborted();
   const engine = await load({
     model: MODEL,
-    // One core stays free for the page.
-    threads: Math.max(1, navigator.hardwareConcurrency - 1),
+    threads: threads(),
     fetch: (url) => fetchWithBackup(url, { signal }),
     onProgress: (loaded, total) => {
       signal.throwIfAborted(); // ends a load from the browser cache, which `fetch` does not see
-      showProgress(loaded / total, t('{loaded} of {total} MB', { loaded: megabytes(loaded), total: megabytes(total) }));
+      showLoad(loaded / total, t('{loaded} of {total} MB', { loaded: megabytes(loaded), total: megabytes(total) }));
     },
   });
+  if (signal.aborted) engine.stop(); // the run ended during the load, so nothing else would stop this engine
+  signal.throwIfAborted();
   current.engine = engine;
+  return engine;
+}
+
+async function transcribeSpeech(current, engine, audio) {
   try {
-    signal.throwIfAborted();
     startPart('Transcribing');
     await transcribe(engine, audio, current.language, (words, done) => {
       for (const { text, start, end } of words) {
@@ -367,7 +397,7 @@ async function labelSpeakers(current, audio) {
   const { turns } = await runWorker(
     current,
     './speakers-worker.js',
-    { audio, count: current.speakers },
+    { audio, count: current.speakers, threads: threads() },
     (data) => showProgress(data.done),
   );
   const { from } = current;
@@ -382,14 +412,15 @@ async function runJob(current) {
   const { signal } = current.stop;
   try {
     startPart('Reading the recording');
+    // The models load while the recording is read. The list shows one part at a time, so theirs starts after the reading.
+    let showLoad = () => {};
+    const loading = loadEngine(current, (...progress) => showLoad(...progress));
+    loading.catch(() => {}); // a failure is shown where `loading` is awaited, in its own part
     const audio = await readRange(current.file, current.from, current.to, signal);
     signal.throwIfAborted();
     startPart('Loading the model');
-    // Without audio the worker only loads its models, so a failed download ends the run here and not after the long part.
-    if (current.speakers > 1) {
-      await runWorker(current, './speakers-worker.js', { audio: new Float32Array(), count: current.speakers }, () => {});
-    }
-    await transcribeSpeech(current, audio);
+    showLoad = showProgress;
+    await transcribeSpeech(current, await loading, audio);
     if (current.speakers > 1 && current.words.length) await labelSpeakers(current, audio);
     current.finished = true;
     endPart(TICK);
@@ -397,6 +428,10 @@ async function runJob(current) {
     showTranscript();
   } catch (error) {
     if (signal.aborted) return; // another transcription may be running by now
+    // A reading that fails leaves the models loading, or loaded.
+    current.stop.abort();
+    current.engine?.stop();
+    current.worker?.terminate();
     console.error(error);
     current.error = error.message;
     endPart(CROSS, '(failed)');
@@ -497,6 +532,7 @@ document.addEventListener('translated', () => {
 // The browser can keep what was typed when the page is loaded again.
 $('language').value = '';
 $('speakers').value = '';
+$('cores').value = '';
 $('choose').classList.add('todo');
 $('start-here').innerHTML = $('stop-here').innerHTML = SCISSORS;
 showPlaying();
