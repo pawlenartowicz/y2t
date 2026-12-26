@@ -1,0 +1,4 @@
+[target.wasm32-wasip1-threads]
+# 3 GiB: Cohere Transcribe 2 has 2.2 GB of weights. js/engine.js and tests/run.mjs make a memory of the same size.
+rustflags = ["-Ctarget-feature=+simd128,+relaxed-simd", "-Clink-arg=--max-memory=3221225472"]
+runner = ["node", "--no-warnings", "tests/run.mjs"]

@@ -1,0 +1,14 @@
+y2t speech engine
+
+This is a changed version of longhand by Tirth Patel, https://github.com/tirthpatell/longhand, commit dafb2ee70bfbaa077a40ecaccddac0557e8a281c, licensed under the Apache License, Version 2.0.
+
+The engine as a whole is licensed under the GNU General Public License, version 3. The parts that come from longhand stay under the Apache License, whose text is in the LICENSE file next to this one.
+
+Changes:
+- It runs in the browser as WebAssembly. The code for x86 and ARM processors is replaced by code for WebAssembly, in src/native/simd/wasm.rs. src/web.rs, js/ and build.sh are new.
+- Activations are rounded to 7 bits instead of 8.
+- The published weights are converted once by src/bin/pack.rs, and the engine reads the converted file (src/file.rs, src/model.rs).
+- Word times come from src/align.rs, which is new.
+- It transcribes one clip of at most 30 seconds in one of twelve languages and keeps "um" and repeated words. The command-line program, reading of sound files, long recordings, finding the language, the list of preferred phrases and the option for unrounded weights are removed.
+
+The model, Cohere Transcribe 2 by Cohere Labs, https://huggingface.co/CohereLabs/cohere-transcribe-2.0, is licensed under the Apache License, Version 2.0, and is not part of this repository. The converted file differs from the published one: the weights are rounded to 8 bits and stored in another order, the batch normalisation is worked into the convolutions, and the parts that the engine does not use are left out.

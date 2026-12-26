@@ -1,0 +1,28 @@
+[package]
+name = "y2t"
+version = "0.1.0"
+edition = "2024"
+description = "Speech recognition in the browser with Cohere Transcribe 2"
+license = "GPL-3.0-only AND Apache-2.0"
+
+[lib]
+name = "engine"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[lints.clippy]
+# The suggested forms read worse where both sides of a zip are chunked.
+chunks_exact_to_as_chunks = "allow"
+manual_is_multiple_of = "allow"
+needless_range_loop = "allow"
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+
+# The arithmetic is too slow unoptimised, also for tests.
+[profile.dev]
+opt-level = 2

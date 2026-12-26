@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>y2t</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+  <script type="module" src="i18n.js" blocking="render"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>y2t</h1>
+    <select id="site-language" aria-label="Site language" data-t-label="Site language">
+      <option value="en" lang="en">English</option>
+      <option value="pl" lang="pl">Polski</option>
+      <option value="de" lang="de">Deutsch</option>
+      <option value="fr" lang="fr">Français</option>
+      <option value="es" lang="es">Español</option>
+      <option value="it" lang="it">Italiano</option>
+      <option value="pt" lang="pt">Português</option>
+      <option value="nl" lang="nl">Nederlands</option>
+      <option value="el" lang="el">Ελληνικά</option>
+      <option value="ko" lang="ko">한국어</option>
+      <option value="vi" lang="vi">Tiếng Việt</option>
+      <option value="ar" lang="ar">العربية</option>
+    </select>
+    <div class="switch" role="group" aria-label="Theme" data-t-label="Theme">
+      <button type="button" data-mode="dark" title="Dark" aria-label="Dark" data-t-label="Dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+      <button type="button" data-mode="auto" title="Same as the system" aria-label="Same as the system" data-t-label="Same as the system"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg></button>
+      <button type="button" data-mode="light" title="Light" aria-label="Light" data-t-label="Light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
+    </div>
+  </header>
+
+  <div class="columns">
+    <aside aria-labelledby="about-title">
+      <h2 id="about-title" class="title" data-t>What it is</h2>
+      <p data-t>y2t turns a recording, or a part of it, into text with timestamps and speaker labels.</p>
+      <p data-t>Created mostly for interview transcription. It runs in your browser, on your own computer, no data is sent anywhere.</p>
+      <h2 class="title" data-t>Free and private</h2>
+      <p data-t>y2t is free to use. I host this page myself with no ads and earn no money from it, but I appreciate your support. My cat below.</p>
+      <p><a href="https://pawlenartowicz.pl/support_me/" target="_blank" rel="noopener" data-t>Support me</a></p>
+      <img src="cat.jpg" width="680" height="678" alt="My cat, black with white paws, lying on a patterned red blanket and looking straight at you with wide, dark eyes.">
+      <h2 class="title" data-t>Models and code</h2>
+      <ul>
+        <li><a href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0" target="_blank" rel="noopener">Cohere Transcribe 2</a>, Cohere Labs, <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache-2.0</a></li>
+        <li><a href="https://huggingface.co/pyannote/segmentation-3.0" target="_blank" rel="noopener">segmentation-3.0</a>, pyannote, <a href="https://huggingface.co/pyannote/segmentation-3.0/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a></li>
+        <li><a href="https://huggingface.co/pyannote/wespeaker-voxceleb-resnet34-LM" target="_blank" rel="noopener">wespeaker-voxceleb-resnet34-LM</a>, WeSpeaker, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY-4.0</a></li>
+        <li><a href="https://github.com/pawlenartowicz/y2t" target="_blank" rel="noopener">y2t</a>, Paweł Lenartowicz, <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">GPL-3.0</a></li>
+      </ul>
+      <p class="hint" data-t>The models are changed: their numbers are rounded to 8 bits.</p>
+      <p id="machine-translated" class="hint" data-t hidden>This page was translated by a machine.</p>
+    </aside>
+
+    <main>
+      <ol>
+        <li>
+          <button id="choose" class="step" type="button">
+            <span class="face"><b class="title" data-t>Recording</b><span id="recording" role="status" data-t>An audio or video file</span></span>
+            <span id="ask" data-t>Choose</span>
+          </button>
+          <input id="file" type="file" accept="audio/*,video/*" aria-label="Recording" data-t-label="Recording" hidden>
+        </li>
+
+        <li>
+          <fieldset id="preview" class="step" aria-labelledby="preview-title" disabled>
+            <h2 id="preview-title" class="title" data-t>Preview</h2>
+            <audio id="player" preload="metadata" hidden></audio>
+            <div class="player">
+              <button id="play" class="button icon" type="button"></button>
+              <div id="timeline">
+                <div class="track"></div>
+                <input id="position" type="range" min="0" value="0" aria-label="Current position" data-t-label="Current position">
+                <input id="start-handle" type="range" min="0" value="0" aria-label="Start" data-t-label="Start">
+                <input id="stop-handle" type="range" min="0" value="0" aria-label="Stop" data-t-label="Stop">
+              </div>
+              <output id="time">0:00:00</output>
+            </div>
+            <div class="fields">
+              <div class="cut">
+                <label><span data-t>Start</span> <input id="start" class="time" autocomplete="off" aria-describedby="range-problem"></label>
+                <button id="start-here" class="button icon" type="button" title="Set Start to the current position" aria-label="Set Start to the current position" data-t-label="Set Start to the current position"></button>
+              </div>
+              <div class="cut">
+                <label><span data-t>Stop</span> <input id="stop" class="time" autocomplete="off" aria-describedby="range-problem"></label>
+                <button id="stop-here" class="button icon" type="button" title="Set Stop to the current position" aria-label="Set Stop to the current position" data-t-label="Set Stop to the current position"></button>
+              </div>
+            </div>
+            <p id="range-problem" class="problem" role="alert"></p>
+          </fieldset>
+        </li>
+
+        <li>
+          <fieldset id="settings" class="step" aria-labelledby="settings-title" disabled>
+            <h2 id="settings-title" class="title" data-t>Settings</h2>
+            <div class="fields">
+              <label><span data-t>Language</span>
+                <select id="language">
+                  <option value="" data-t>Choose</option>
+                  <option value="en">English</option>
+                  <option value="pl">Polish</option>
+                  <option value="de">German</option>
+                  <option value="fr">French</option>
+                  <option value="es">Spanish</option>
+                  <option value="it">Italian</option>
+                  <option value="pt">Portuguese</option>
+                  <option value="nl">Dutch</option>
+                  <option value="el">Greek</option>
+                  <option value="ko">Korean</option>
+                  <option value="vi">Vietnamese</option>
+                  <option value="ar">Arabic</option>
+                </select>
+              </label>
+              <label><span data-t>Speakers</span> <input id="speakers" type="number" min="1" max="99" step="1"></label>
+            </div>
+            <div id="naming" hidden>
+              <div id="names" class="fields"></div>
+              <p class="hint" data-t>Speaker 1 is the one who says the first word. You can also add the names later.</p>
+            </div>
+          </fieldset>
+        </li>
+
+        <li>
+          <div id="command" class="step">
+            <div class="face">
+              <h2 class="title" data-t>Transcribe</h2>
+              <p id="download-note" class="hint" data-t hidden>The first run downloads the model, 2.2 GB. The browser keeps it for the next runs.</p>
+              <span id="status" role="status"></span>
+              <ul id="parts" aria-live="polite" aria-relevant="additions"></ul>
+            </div>
+            <button id="go" type="button"></button>
+          </div>
+        </li>
+
+        <li>
+          <section class="step" aria-labelledby="text-title">
+            <h2 id="text-title" class="title" data-t>Text</h2>
+            <div id="transcript" tabindex="0" role="region" aria-labelledby="text-title" hidden></div>
+            <div class="fields">
+              <label class="check"><input id="with-times" type="checkbox" checked> <span data-t>Timestamps</span></label>
+              <label class="check"><input id="with-speakers" type="checkbox" checked> <span data-t>Speakers</span></label>
+              <label class="check"><input id="by-speaker" type="radio" name="lines"> <span data-t>Group by speaker</span></label>
+              <label class="check"><input id="by-sentence" type="radio" name="lines" checked> <span data-t>Split sentences</span></label>
+              <button id="copy" class="button" type="button" disabled data-t>Copy</button>
+              <button id="download" class="button" type="button" disabled data-t>Download .txt</button>
+              <span id="copied" role="status"></span>
+            </div>
+          </section>
+        </li>
+      </ol>
+    </main>
+  </div>
+</body>
+</html>
